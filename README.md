@@ -28,7 +28,7 @@ Explore the possibility of reusing evaluated batteries in suitable applications.
 
 The project is being divided into multiple phases to make the development process systematic and easier to manage. Each phase will focus on specific activities and deliverables. The details of the upcoming phases will be added as the project progresses.
 
-Phase 1: Project Idea, Discussion and Research
+## Phase 1: Project Idea, Discussion and Research
 
 The first phase focuses on understanding the project idea and planning how the system will be developed. The activities include:
 
