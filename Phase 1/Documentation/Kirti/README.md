@@ -1,1 +1,1 @@
-This is ReadMe for Phase 1
+Complete ADC study notes and documentation
