@@ -1,7 +1,7 @@
 #include<WiFi.h>
 
 const char *ssid = "Moto G60";
-const char *password = "password";
+const char *password = "kshitij06";
 
 void setup(){
   Serial.begin(115200);
