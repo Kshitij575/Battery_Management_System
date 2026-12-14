@@ -17,7 +17,8 @@ putty -> uart-> STM32 -> I2C Bus -> ESP32 -> arduino serial monitor
   For ESP(Slave)-  D21 is SDA
                    D22 is SCL
 
-  for UART- ttl adapter's rx to stm's tx
-                          tx to rx of stm
+  for UART- 
+  - ttl adapter's rx to stm's tx.
+  - ttl adapter;s tx to rx of stm.     
 
   All three are on common ground.
