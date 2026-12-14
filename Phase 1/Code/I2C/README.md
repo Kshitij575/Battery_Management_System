@@ -3,8 +3,9 @@
 1. Used UART for giving 0(off) or 1(on) as input for LED state change to stm32(master).
 2. By I2C bus between STM(Master) and ESP(Slave) communication is established.
 3. STM sends input data to esp and recieves back whats been shared.(0->led gets off, 1->led gets on).
-4. ESP transmits state of led back to stm through i2c bus.(led on/led off).
-5. STM transmit "led on" or "led off" back to putty.
+4. ESP changes state of led according to input.
+5. ESP transmits state of led back to stm through i2c bus.(led on/led off).
+6. STM transmit "led on" or "led off" back to putty.
 
 # Interfacing flow
 putty -> uart-> STM32 -> I2C Bus -> ESP32 -> arduino serial monitor
