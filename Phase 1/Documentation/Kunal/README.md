@@ -1,1 +1,1 @@
-This is ReadMe for Phase 1
+## I2C Handwritten notes
