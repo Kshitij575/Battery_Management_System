@@ -33,7 +33,8 @@ Similarly, in CAN, one ECU sends a message, all connected ECUs can receive it, b
 8. Broadcast Communication: One ECU sends a message, all connected ECUs can receive it, but only interested ECUs process it.
 
 
-/home/disha/Pictures/Screenshots/Screenshot from 2026-12-21 17-00-10.png
+<img width="995" height="536" alt="Screenshot from 2026-12-21 17-00-10" src="https://github.com/user-attachments/assets/ba95c4d0-67aa-4356-8f05-afe36cf68dac" />
+
 
 1. It's a Broadcast Type of Bus.
 2. All devices can hear the transmission 
@@ -41,8 +42,10 @@ Similarly, in CAN, one ECU sends a message, all connected ECUs can receive it, b
 4. All nodes will pick up the traffic on the bus
 5. CAN connects multiple nodes through a common bus, allowing them to communicate without requiring a central controller.
 
-/home/disha/Pictures/Screenshots/Screenshot from 2026-12-21 17-13-42.png
-/home/disha/Pictures/Screenshots/Screenshot from 2026-12-21 17-11-32.png
+
+<img width="1241" height="1003" alt="Screenshot from 2026-12-21 17-13-42" src="https://github.com/user-attachments/assets/4d5e0d9f-3a6d-4a36-840d-7ac8cce7c087" />
+<img width="1920" height="1080" alt="Screenshot from 2026-12-21 17-11-32" src="https://github.com/user-attachments/assets/64211348-0340-4426-9e92-75e516b78d27" />
+
 
 
 
