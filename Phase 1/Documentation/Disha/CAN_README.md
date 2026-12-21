@@ -15,6 +15,9 @@ Similarly, in CAN, one ECU sends a message, all connected ECUs can receive it, b
 
 **[ One ECU sends → All ECUs receive → Interested ECUs process ]**
 
+<img width="709" height="328" alt="Screenshot from 2026-12-21 16-14-54" src="https://github.com/user-attachments/assets/a2a61f98-a72e-4950-8d77-65e4019738aa" />
+
+
 - **Developed by:** CAN was developed by the German company Robert Bosch in the late 1980s for automotive communication.
 - **Multi-Master:** Multiple ECUs can send messages independently on the same CAN Bus.
 - **Serial Communication:** Data is transmitted one bit at a time.
