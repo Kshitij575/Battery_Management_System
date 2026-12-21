@@ -47,8 +47,35 @@ Similarly, in CAN, one ECU sends a message, all connected ECUs can receive it, b
 
 
 <img width="1241" height="1003" alt="Screenshot from 2026-12-21 17-13-42" src="https://github.com/user-attachments/assets/4d5e0d9f-3a6d-4a36-840d-7ac8cce7c087" />
+
+1. MCU (Microcontroller)
+- Contains a CAN Controller.
+- Generates and receives digital data.
+- CAN Controller manages CAN communication.
+2. CAN Transceiver
+- Converts digital signals into differential signals (CAN_H and CAN_L).
+- Converts received differential signals back into digital signals.
+3. CAN Bus (CAN_H and CAN_L)
+- Two wires used for communication.
+- CAN_H and CAN_L carry differential signals.
+- These wires connect multiple ECUs.
+
+
+  **CAN_TX** Digital data going from CAN Controller to Transceiver. **CAN_RX** Digital data coming from Transceiver to CAN Controller. **CAN_H & CAN_L** Two physical wires carrying differential signals.
+  
 <img width="1920" height="1080" alt="Screenshot from 2026-12-21 17-11-32" src="https://github.com/user-attachments/assets/64211348-0340-4426-9e92-75e516b78d27" />
 
+<img width="1679" height="996" alt="Screenshot from 2026-12-21 17-31-37" src="https://github.com/user-attachments/assets/a4732e4c-cb34-491a-b4f4-44c3498ede8d" />
+
+**Single-Ended Signalling:**
+
+Electrical noise can disturb the signal, causing the receiver to read the wrong data (0 or 1).
+
+**Differential Signalling:**
+
+Both wires receive the same noise. The receiver checks the voltage difference between the two wires, which helps reduce the noise effect.
+
+Therefore, Differential Signalling provides better noise immunity.
 
 
 
