@@ -1,0 +1,48 @@
+# Controller Area Network (CAN)
+
+## 1. What is CAN?
+CAN stands for Controller Area Network. It is a communication protocol that all>
+CAN (Controller Area Network) was developed by Bosch in the 1980s.
+
+## 2. Why CAN?
+In a car, multiple ECUs (Engine, ABS (Anti-Lock Braking System), Dashboard, and Airbag) need to share information.
+Without CAN, each ECU would require separate point-to-point wires, making the wiring complex, costly, heavy, and difficult to maintain.
+CAN solves this problem by allowing all ECUs to communicate through a common bus.
+
+**Real-Life Example:** Imagine a teacher making an announcement in a classroom. All students can hear it, but only students who need that information pay attention.
+
+Similarly, in CAN, one ECU sends a message, all connected ECUs can receive it, but only interested ECUs process it.
+
+**[ One ECU sends → All ECUs receive → Interested ECUs process ]**
+
+- **Developed by:** CAN was developed by the German company Robert Bosch in the late 1980s for automotive communication.
+- **Multi-Master:** Multiple ECUs can send messages independently on the same CAN Bus.
+- **Serial Communication:** Data is transmitted one bit at a time.
+- **High Speed:** Classical CAN supports data rates up to 1 Mbps (1 million bits per second).
+- **Error Detection:** CAN can detect communication errors during data transmission.
+- **Error Confinement:** CAN limits the effect of faulty nodes to protect the overall network.
+
+## Features
+1. Low Cost: Reduces wiring complexity and overall system cost.
+2. High Robustness: Works reliably in electrically noisy environments.
+3. High Speed: Supports data rates up to 1 Mbps in Classical CAN.
+4. Reliability: Provides excellent error detection and error confinement mechanisms.
+5. Automatic Retransmission: Faulty or corrupted messages can be retransmitted automatically.
+6. Bus Disconnection: A faulty node can automatically disconnect itself from the bus to prevent disturbing other nodes.
+7. Functional Addressing: CAN messages use identifiers (IDs) instead of source and destination addresses. The ID indicates the message type and its priority.
+8. Broadcast Communication: One ECU sends a message, all connected ECUs can receive it, but only interested ECUs process it.
+
+
+/home/disha/Pictures/Screenshots/Screenshot from 2026-12-21 17-00-10.png
+
+1. It's a Broadcast Type of Bus.
+2. All devices can hear the transmission 
+3. No way to send a data specifically to a node by its address or something 
+4. All nodes will pick up the traffic on the bus
+5. CAN connects multiple nodes through a common bus, allowing them to communicate without requiring a central controller.
+
+/home/disha/Pictures/Screenshots/Screenshot from 2026-12-21 17-13-42.png
+/home/disha/Pictures/Screenshots/Screenshot from 2026-12-21 17-11-32.png
+
+
+
