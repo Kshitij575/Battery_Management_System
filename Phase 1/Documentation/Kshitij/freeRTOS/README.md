@@ -1,8 +1,6 @@
-# FreeRTOS – My Learning Notes
+# FreeRTOS
 
-These are my personal notes from learning **FreeRTOS on ARM Cortex-M processors**. I am documenting the concepts, APIs and examples as I learn them to build a better understanding of real-time embedded systems.
-
-This repository covers the topics I have studied so far. I will keep updating it as I progress.
+These are my personal notes from learning **FreeRTOS**. I am documenting the concepts, APIs and examples as I learn them.
 
 ## Topics Covered
 
@@ -27,9 +25,35 @@ This repository covers the topics I have studied so far. I will keep updating it
 
 ## 1. RTOS Fundamentals
 
-A **Real-Time Operating System (RTOS)** is designed to execute tasks in a predictable manner and respond to events within specified time constraints.
+RTOS stands for **Real-Time Operating System**. It is an operating system designed to execute tasks within a specific time limit. In an RTOS not only the output but also the time taken to produce that output is important.
 
-The main objective is to get the required results within a given time limit.
+Unlike a general-purpose operating system an RTOS focuses on predictable timing and responding to events within a given deadline. It is commonly used in embedded systems where different tasks need to run at the right time.
+
+### Types of Real-Time Operating Systems
+
+1. Hard Real-Time Operating System
+
+In a Hard RTOS, every task must be completed within its specified deadline. Missing even a single deadline can lead to system failure or dangerous situations.
+
+Examples:
+- Airbag control systems in cars.
+- Aircraft control systems.
+- Medical equipment such as pacemakers.
+
+2. Soft Real-Time Operating System
+
+In a Soft RTOS, meeting deadlines is important, but missing a deadline does not cause complete system failure. It may affect performance or user experience.
+
+Examples:
+- Video streaming.
+- Audio and video playback.
+- Online gaming.
+
+### Examples of RTOS
+
+- FreeRTOS
+- Zephyr RTOS
+- ThreadX
 
 ### Context Switching
 
@@ -50,13 +74,9 @@ This allows multiple tasks to share the CPU.
 
 In busy waiting, the processor continuously checks the status of an event or peripheral.
 
-For example, if multiple sensors are connected, the processor repeatedly checks whether each sensor is ready to provide data.
+For example, if multiple sensors are connected, the processor repeatedly checks whether each sensor is ready to provide data. If a sensor is not ready, the processor keeps checking its status. This consumes CPU time even when no event has occurred.
 
-If a sensor is not ready, the processor keeps checking its status.
-
-This consumes CPU time even when no event has occurred.
-
-![Busy Waiting Diagram](images/busy-wait-flow.png)
+![Busy Waiting Diagram](Images/BusyWait.png)
 
 ---
 
@@ -64,9 +84,7 @@ This consumes CPU time even when no event has occurred.
 
 ### Interrupt Service Routine (ISR)
 
-An ISR is executed when an interrupt occurs. Instead of continuously checking a peripheral, the processor responds when the hardware generates an interrupt.
-
-ISRs should be kept short and should perform only necessary time-critical operations.
+An ISR is executed when an interrupt occurs. Instead of continuously checking a peripheral the processor responds when the hardware generates an interrupt. ISRs should be kept short and should perform only necessary time-critical operations.
 
 ### RTOS Task-Based Approach
 
@@ -83,7 +101,9 @@ For example:
 
 The scheduler manages the execution of these tasks according to their priorities and states.
 
-![ISR and RTOS Task Diagram](images/isr-vs-rtos-tasks.png)
+![ISR Task Diagram](Images/ISR.png)
+
+![RTOS Task Diagram](Images/RTOS.png)
 
 ---
 
@@ -91,14 +111,12 @@ The scheduler manages the execution of these tasks according to their priorities
 
 FreeRTOS is a real-time kernel used in embedded systems.
 
-CMSIS-RTOS is a standardized API interface provided by ARM for working with RTOS kernels.
+CMSIS-RTOS is a standard API interface provided by ARM for working with RTOS kernels.
 
 - **FreeRTOS:** A real-time kernel used to manage tasks and other RTOS resources.
 - **CMSIS-RTOS:** Provides a standardized interface so that application code can use a common set of RTOS APIs.
 
-CMSIS-RTOS can be used as an abstraction layer on top of FreeRTOS.
-
-They are related but are not the same thing.
+CMSIS-RTOS can be used as an abstraction layer on top of FreeRTOS. They are related but are not the same thing.
 
 ---
 
@@ -106,7 +124,7 @@ They are related but are not the same thing.
 
 In FreeRTOS, a task is an independent function that performs a particular operation.
 
-The `xTaskCreate()` API is used to create a task.
+`xTaskCreate()` API is used to create a task.
 
 ### Syntax
 
@@ -123,17 +141,6 @@ BaseType_t xTaskCreate(
 
 ### Parameters
 
-| Parameter | Description |
-|---|---|
-| `pvTaskCode` | Pointer to the function that will execute as a task |
-| `pcName` | Name assigned to the task |
-| `usStackDepth` | Stack depth allocated to the task |
-| `pvParameters` | Parameters passed to the task function |
-| `uxPriority` | Priority assigned to the task |
-| `pxCreatedTask` | Handle of the created task |
-
-### Understanding the Parameters
-
 - `pvTaskCode`: Address of the task function that will execute.
 - `pcName`: Assigns a string name to the task.
 - `usStackDepth`: Defines the stack size allocated to the task.
@@ -143,7 +150,7 @@ BaseType_t xTaskCreate(
 
 ### Task Function
 
-A task function generally looks like this:
+A task function looks like this:
 
 ```c
 void vBlueLed(void *pvParameters)
@@ -191,13 +198,13 @@ void vBlueLed(void *pvParameters)
 }
 ```
 
-**Note:** Once `vTaskStartScheduler()` starts successfully, the scheduler takes control and schedules the created tasks. The `while(1)` loop inside `main()` normally does not execute.
+**Note:** Once `vTaskStartScheduler()` starts successfully, the scheduler takes control and schedules the created tasks. The `while(1)` loop inside `main()` does not execute.
 
 ---
 
 ## 5. Task Priority Management
 
-Every task in FreeRTOS has a priority. The scheduler uses task priorities when selecting which Ready task should execute.
+Every task in freeRTOS has a priority. The scheduler uses task priorities when selecting which Ready task should execute.
 
 ### 1. vTaskPrioritySet()
 
@@ -211,7 +218,7 @@ Here:
 - `taskHandle` is the handle of the task.
 - `priority` is the new priority to be assigned.
 
-To change the priority of the currently executing task, pass `NULL`:
+To change the priority of the currently executing task (task from which we call this function), pass `NULL`:
 
 ```c
 vTaskPrioritySet(NULL, priority);
@@ -251,7 +258,7 @@ The suspended task will not execute until it is resumed.
 
 ### 2. vTaskResume()
 
-Resumes a previously suspended task.
+Resumes suspended task.
 
 ```c
 vTaskResume(blueHandle);
@@ -275,7 +282,7 @@ Passing `NULL` deletes the task that calls the function.
 
 A task in FreeRTOS can be in different states depending on its execution and the events it is waiting for.
 
-The main task states are:
+Main task states are:
 
 | State | Description |
 |---|---|
@@ -286,23 +293,23 @@ The main task states are:
 
 ### Task State Diagram
 
-![FreeRTOS Task State Diagram](images/task-state-diagram.png)
+![FreeRTOS Task State Diagram](Images/TaskStates.png)
 
 ### Understanding Task State Transitions
 
-- **Ready to Running:** The scheduler selects the task for execution.
-- **Running to Ready:** The task is preempted or gives up the CPU.
-- **Running to Blocked:** The task calls a blocking API.
-- **Blocked to Ready:** The event occurs or the waiting time expires.
-- **Running to Suspended:** The task is suspended using `vTaskSuspend()`.
-- **Suspended to Ready:** The task is resumed using `vTaskResume()`.
+- **Ready to Running:** Scheduler selects the task for execution.
+- **Running to Ready:** Task is preempted or gives up the CPU.
+- **Running to Blocked:** Task calls a blocking API.
+- **Blocked to Ready:** Event occurs or the waiting time expires.
+- **Running to Suspended:** Task is suspended using `vTaskSuspend()`.
+- **Suspended to Ready:** Task is resumed using `vTaskResume()`.
 
 ### Blocked State
 
 A task can enter the Blocked state for different reasons:
 
-1. **Time-related event:** The task waits for a specified amount of time.
-2. **Synchronization event:** The task waits for a signal or event from another task or interrupt.
+1. **Time-related event:** Task waits for a specified amount of time.
+2. **Synchronization event:** Task waits for a signal or event from another task or interrupt.
 
 Blocking APIs allow a task to wait without continuously checking for an event.
 
@@ -312,7 +319,7 @@ For example:
 vTaskDelay(pdMS_TO_TICKS(100));
 ```
 
-This puts the calling task into the Blocked state for the specified delay.
+This puts the calling task into the Blocked state for the specified delay here 100ms.
 
 ---
 
@@ -336,13 +343,11 @@ vTaskDelay(pdMS_TO_TICKS(100));
 
 `pdMS_TO_TICKS()` converts milliseconds into RTOS ticks.
 
-For example, if the tick rate is 1000 Hz:
-
 ```c
 vTaskDelay(pdMS_TO_TICKS(200));
 ```
 
-The task will remain in the Blocked state for approximately 200 ms.
+Task will remain in the Blocked state for 200ms.
 
 ### 2. vTaskDelayUntil()
 
@@ -369,56 +374,49 @@ while(1)
 }
 ```
 
-Here, the task is scheduled to execute at a fixed period of 500 ms.
+Here the task is scheduled to execute at a fixed period of 500ms.
 
 ### Difference Between vTaskDelay() and vTaskDelayUntil()
 
 | vTaskDelay() | vTaskDelayUntil() |
 |---|---|
-| Relative delay | Fixed periodic timing |
-| Delay starts when the function is called | Uses the previous wake-up time |
+| Relative delay | Fixed time delay |
+| Starts counting time when the function is called | Uses the previous wake-up time |
 | Execution time adds to the interval between task starts | Helps maintain a consistent execution period |
 
 ### Example: vTaskDelay()
 
-Suppose a task takes 6 ms to execute and we call:
+Suppose a task takes 6ms to execute and 
 
 ```c
 vTaskDelay(pdMS_TO_TICKS(20));
 ```
 
-The next execution will start approximately 26 ms after the previous start.
+The next execution will start 26ms after the previous start.
 
 ### Example: vTaskDelayUntil()
 
 Suppose:
-- Required period = 20 ms
-- Task execution time = 6 ms
+- Required period = 20ms
+- Task execution time = 6ms
 
-The task will execute for 6 ms and then remain blocked for approximately 14 ms.
-
-The next execution starts at the next scheduled 20 ms interval.
-
-This helps maintain a fixed execution period.
+The task will execute for 6ms and then remain blocked for 14ms. Next execution starts at next scheduled 20ms interval. This helps maintain a fixed execution period.
 
 ---
 
 ## 9. Idle Task
 
-The Idle task is automatically created by FreeRTOS when the scheduler starts.
+Idle task is automatically created by FreeRTOS when the scheduler starts.
 
 Important points:
 
-- There must always be an eligible task to execute.
-- The Idle task has the lowest priority.
+- There must always be one task in running state, because of this Idle task automatically moves to running state when there is no task.
+- Idle task has the lowest priority.
 - It executes when no other Ready task is available to run.
-- It performs kernel idle-time operations.
 
 ### Idle Hook Function
 
-FreeRTOS allows us to add application-specific functionality to the Idle task using an Idle Hook function.
-
-The function is called automatically whenever the Idle task executes.
+FreeRTOS allows us to add application-specific functionality to the Idle task using an Idle Hook function. The function is called automatically whenever the Idle task executes.
 
 ### Syntax
 
@@ -478,47 +476,31 @@ void vApplicationTickHook(void)
 }
 ```
 
-**Important:** The Tick Hook executes in the context of the tick interrupt, so lengthy operations and blocking APIs should be avoided.
+**Important:** The Tick Hook executes in the context of the tick interrupt so lengthy operations and blocking APIs should be avoided.
 
 ---
 
 ## 11. Queues
 
-A Queue is a communication mechanism in FreeRTOS used to transfer data between tasks.
-
-FreeRTOS queues generally follow the **FIFO (First In, First Out)** principle.
+Queue is a communication mechanism in FreeRTOS used to transfer data between tasks. FreeRTOS queues follow **FIFO(First In, First Out)**.
 
 Queues are useful when one task needs to send data to another task.
 
 ### Passing Data by Value
 
-When data is sent to a queue, FreeRTOS copies the item into the queue's internal storage.
-
-This is useful when passing small data items.
+When data is sent to a queue, FreeRTOS copies the item into the queue's internal storage. This is useful when passing small data items.
 
 ### Passing Data by Reference
 
-Instead of copying the complete data, we can send a pointer to the data through the queue.
-
-This can be useful when transferring large data structures.
-
-However, the sender and receiver must ensure that the pointed-to memory remains valid for as long as the receiver needs it.
+Instead of copying the complete data, we can send a pointer to the data through the queue. This can be useful when transferring large data.
 
 ### Blocking on Queue Reads
 
-When a task tries to receive data from an empty queue, it can enter the Blocked state for a specified period.
-
-If data becomes available during that period, the task can move back to the Ready state.
-
-If the specified waiting time expires and no data arrives, the receive operation fails.
+When a task tries to receive data from an empty queue, it can enter the Blocked state for a specified period. If data becomes available during that period, the task can move back to the Ready state.
 
 ### Blocking on Queue Writes
 
-When a task tries to send data to a full queue, it can wait for space to become available.
-
-Once another task receives an item and frees space, the waiting task can become Ready.
-
-If space does not become available within the specified waiting time, the send operation fails.
+When a task tries to send data to a full queue, it can enter Blocked state and wait for space to become available. Once there is free space, waiting task can become Ready.
 
 ---
 
@@ -552,7 +534,7 @@ Parameters:
 
 ### 2. xQueueSend()
 
-Sends data to the back of a queue.
+Sends data to the queue. We generally use this function.
 
 ```c
 xQueueSend(xQueue, &itemToQueue, blockTime);
@@ -582,7 +564,7 @@ xQueueSendToBack(xQueue, &itemToQueue, blockTime);
 
 ### 5. xQueueReceive()
 
-Receives data from a queue.
+Receives data from queue.
 
 ```c
 xQueueReceive(xQueue, &buffer, blockTime);
@@ -598,7 +580,7 @@ Parameters:
 
 ## 13. Queue Sets
 
-Queue Sets allow a task to wait for activity on multiple queues and/or semaphores.
+Queue Sets allow a task to wait for activity on multiple queues or semaphores.
 
 Instead of checking each queue separately, a task can wait on a queue set and find out which member has become available.
 
@@ -622,7 +604,7 @@ QueueSetHandle_t xQueueSet;
 xQueueSet = xQueueCreateSet(eventQueueLength);
 ```
 
-Here, `eventQueueLength` specifies the capacity of the queue set.
+`eventQueueLength` specifies the capacity of the queue set.
 
 ### 2. xQueueAddToSet()
 
@@ -649,32 +631,3 @@ Here:
 - `xQueueSet` – Handle of the queue set.
 
 ---
-
-## What I Have Learned So Far
-
-- [x] RTOS Fundamentals
-- [x] Context Switching
-- [x] Busy Waiting
-- [x] ISR vs RTOS Approach
-- [x] FreeRTOS and CMSIS-RTOS
-- [x] Task Creation
-- [x] Task Priority Management
-- [x] Task Management APIs
-- [x] Task States
-- [x] Blocking State
-- [x] vTaskDelay()
-- [x] vTaskDelayUntil()
-- [x] Idle Task and Idle Hook
-- [x] Tick Hook
-- [x] Queues
-- [x] Blocking on Queue Reads and Writes
-- [x] Queue APIs
-- [x] Queue Sets
-
----
-
-## Learning Journey
-
-These notes are based on my understanding of FreeRTOS concepts, handwritten notes and practical examples.
-
-I will continue updating this README as I explore more topics and gain hands-on experience with FreeRTOS on ARM Cortex-M microcontrollers.
